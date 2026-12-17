@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-surface text-ink-900 transition-colors duration-300 dark:bg-night-950 dark:text-slate-100;
+  }
+  ::selection {
+    @apply bg-primary-600/25;
+  }
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2 dark:ring-offset-night-950;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .animate-orb-a,
+    .animate-orb-b,
+    .animate-orb-c,
+    .animate-fade-up,
+    .animate-fade-in {
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  .container-qt {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary-600 to-accent-600 px-5 py-3 text-sm font-semibold text-white shadow-glow transition-all duration-200 hover:from-primary-500 hover:to-accent-500 hover:shadow-lift focus:outline-none active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink-900 shadow-soft transition-all duration-200 hover:border-primary-400 hover:text-primary-700 focus:outline-none dark:border-night-600 dark:bg-night-850 dark:text-slate-100 dark:hover:border-primary-500 dark:hover:text-primary-300 active:scale-[0.98];
+  }
+  .card-qt {
+    @apply rounded-2xl border border-line bg-white shadow-soft transition-all duration-200 dark:border-night-600/70 dark:bg-night-850;
+  }
+  .card-glass {
+    @apply rounded-2xl border border-line/70 bg-white/80 shadow-soft backdrop-blur-sm dark:border-white/10 dark:bg-night-850/70;
+  }
+  .section-title {
+    @apply text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl dark:text-white;
+  }
+  .section-subtitle {
+    @apply mt-3 text-base text-ink-500 dark:text-textdim sm:text-lg;
+  }
+  .badge-demo {
+    @apply inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-amber-700 dark:bg-amber-500/10 dark:text-amber-400;
+  }
+  .badge-soon {
+    @apply inline-flex items-center gap-1 rounded-full bg-accent-50 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-accent-600 dark:bg-accent-500/10 dark:text-accent-300;
+  }
+  .icon-tile {
+    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-soft;
+  }
+  .checkerboard-bg {
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(45deg, #e5e7eb 25%, transparent 25%, transparent 75%, #e5e7eb 75%),
+      linear-gradient(45deg, #e5e7eb 25%, transparent 25%, transparent 75%, #e5e7eb 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+  }
+  :root.dark .checkerboard-bg,
+  .dark .checkerboard-bg {
+    background-color: #11152a;
+    background-image:
+      linear-gradient(45deg, #202440 25%, transparent 25%, transparent 75%, #202440 75%),
+      linear-gradient(45deg, #202440 25%, transparent 25%, transparent 75%, #202440 75%);
+  }
+}
+
+@layer utilities {
+  .ambient-bg {
+    background:
+      radial-gradient(60rem 32rem at 85% -10%, rgba(124, 58, 237, 0.16), transparent 60%),
+      radial-gradient(50rem 30rem at -10% 20%, rgba(37, 99, 235, 0.14), transparent 60%),
+      radial-gradient(40rem 26rem at 50% 110%, rgba(34, 211, 238, 0.10), transparent 60%),
+      inherit;
+  }
+}
